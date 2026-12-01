@@ -1,3 +1,9 @@
+const { AuthController } = require('./controllers/auth.controller');
+const { ClasesController } = require('./controllers/clases.controller');
+const { PerfilController } = require('./controllers/perfil.controller');
+const { ProgresoController } = require('./controllers/progreso.controller');
+const { ProgresoAreasController } = require('./controllers/progresoAreas.controller');
+const { SimulacrosController } = require('./controllers/simulacros.controller');
 const path=require('node:path');
 const config=require('./config');
 const express=require('express');
@@ -33,10 +39,20 @@ function createApp({pool,rateLimitOptions,accountLimitOptions,requestLimitOption
   try{await app.locals.pool.query('SELECT 1');res.json({status:'ok',database:'ok'});}
   catch{res.status(503).json({status:'degraded',database:'unavailable'});}
  });
- for(const name of ['auth','progreso','progresoAreas','clases','perfil','simulacros'])app.use('/api',require('./routes/'+name+'.routes'));
+ const controllers = {
+  auth: new AuthController(app.locals.pool),
+  clases: new ClasesController(app.locals.pool),
+  perfil: new PerfilController(app.locals.pool),
+  progreso: new ProgresoController(app.locals.pool),
+  progresoAreas: new ProgresoAreasController(app.locals.pool),
+  simulacros: new SimulacrosController(app.locals.pool),
+ };
+ for (const [name, controller] of Object.entries(controllers)) {
+  app.use('/api', require('./routes/'+name+'.routes')(controller));
+ }
  app.use('/api',(req,res)=>res.status(404).json({success:false,mensaje:'Ruta no encontrada.'}));
  app.use('/uploads',rateLimit({limit:180}));
- app.get('/uploads/:nombre',require('./controllers/perfil.controller').obtenerFoto);
+ app.get('/uploads/:nombre',controllers.perfil.obtenerFoto.bind(controllers.perfil));
  // Conserva fotos hist?ricas locales; las nuevas se guardan en PostgreSQL.
  app.use('/uploads',(req,res,next)=>{
   if(!/\.(png|jpe?g|webp)$/i.test(req.path))return res.sendStatus(404);

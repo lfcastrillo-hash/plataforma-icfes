@@ -1,5 +1,8 @@
-const router=require('express').Router();
-const {registrar,login,logout}=require('../controllers/auth.controller');
+const { Router } = require('express');
 const auth=require('../middlewares/verificarToken');
-router.post('/registro',registrar);router.post('/login',login);router.post('/logout',auth,logout);
-module.exports=router;
+
+module.exports = function createRoutes(c) {
+  const router = Router();
+  router.post('/registro',c.registrar.bind(c));router.post('/login',c.login.bind(c));router.post('/logout',auth,c.logout.bind(c));
+  return router;
+};

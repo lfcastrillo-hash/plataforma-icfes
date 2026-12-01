@@ -1,0 +1,8 @@
+file,name,methodCount,WMC,DIT,CBO,LCOM1
+"backend/controllers/auth.controller.js","AuthController",3,17,0,0,0
+"backend/controllers/clases.controller.js","ClasesController",11,25,0,0,0
+"backend/controllers/perfil.controller.js","PerfilController",3,19,0,0,0
+"backend/controllers/progreso.controller.js","ProgresoController",3,3,0,1,3
+"backend/controllers/progresoAreas.controller.js","ProgresoAreasController",3,13,0,1,1
+"backend/controllers/simulacros.controller.js","SimulacrosController",2,25,0,0,0
+"backend/repositories/progreso.repository.js","ProgresoRepository",1,3,0,0,0
