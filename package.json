@@ -14,6 +14,7 @@
     "qa:visual": "node scripts/qa/visual.cjs",
     "qa:static": "node scripts/qa/static.cjs",
     "metrics": "node medir-codigo.cjs",
+    "metrics:classes": "node scripts/metrics/classes-report.cjs",
     "dev:test": "node scripts/qa/local-test-server.cjs",
     "qa:security": "node scripts/qa/security.cjs",
     "qa:performance": "node scripts/qa/performance.cjs"

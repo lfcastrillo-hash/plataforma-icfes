@@ -4,6 +4,7 @@ const crypto=require('node:crypto');
 const {execFileSync}=require('node:child_process');
 const acorn=require('acorn');
 const Parser=acorn.Parser.extend(require('acorn-jsx')());
+const {complexity,describeClass,classMetrics}=require('./class-metrics.cjs');
 const extensions=new Set(['.html','.css','.js','.jsx','.cjs','.mjs','.sql']);
 const excluded=new Set(['node_modules','uploads','dist','build','coverage','.git']);
 function files(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?excluded.has(e.name)?[]:files(path.join(dir,e.name)):extensions.has(path.extname(e.name))?[path.join(dir,e.name).replace(/\\/g,'/')]:[]).sort();}
@@ -14,14 +15,9 @@ function analyze(content,file){
  function walk(n,parent){
   if(!n||typeof n!=='object')return;
   if(isFunction(n)){
-   let complexity=1;
-   function decisions(x){if(!x||typeof x!=='object')return;if(x!==n&&isFunction(x))return;
-    if(['IfStatement','ConditionalExpression','ForStatement','ForInStatement','ForOfStatement','WhileStatement','DoWhileStatement','CatchClause','LogicalExpression'].includes(x.type)||(x.type==='SwitchCase'&&x.test))complexity++;
-    for(const value of Object.values(x))if(Array.isArray(value))value.forEach(decisions);else if(value&&typeof value==='object')decisions(value);
-   }decisions(n);
-   functions.push({name:n.id?.name||parent?.id?.name||parent?.key?.name||'<callback>',line:(s.slice(0,n.start).match(/\n/g)||[]).length+1,complexity});
+   functions.push({name:n.id?.name||parent?.id?.name||parent?.key?.name||'<callback>',line:(s.slice(0,n.start).match(/\n/g)||[]).length+1,complexity:complexity(n)});
   }
-  if(['ClassDeclaration','ClassExpression'].includes(n.type))classes.push({name:n.id?.name||'<anónima>',line:(s.slice(0,n.start).match(/\n/g)||[]).length+1});
+  if(['ClassDeclaration','ClassExpression'].includes(n.type))classes.push(describeClass(n,s));
   for(const v of Object.values(n))if(Array.isArray(v))v.forEach(x=>walk(x,n));else if(v&&typeof v==='object')walk(v,n);
  }
  function js(code,offset){const comments=[];const ast=Parser.parse(code,{ecmaVersion:'latest',sourceType:'module',onComment:comments});comments.forEach(c=>mark(offset+c.start,offset+c.end));
@@ -59,7 +55,7 @@ function measure({commit}={}){
  for(const r of rows)for(const k of Object.keys(totals).filter(k=>k!=='files'))totals[k]+=r[k];
  totals.commentDensity=Number((totals.CLOC/(totals.CLOC+totals.NCLOC)*100||0).toFixed(2));
  if(totals.PLOC!==totals.NCLOC+totals.CLOC+totals.BLOC)throw new Error('PLOC inconsistente');
- return {date:new Date().toISOString(),version:require('../../package.json').version,commit:commit||execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),workingTree:!commit,sourceDirty:commit?false:!!execFileSync('git',['status','--porcelain','--','frontend','backend'],{encoding:'utf8'}).trim(),sourceSha256:hash.digest('hex'),node:process.version,scope:['frontend','backend'],exclusions:[...excluded],criteria:'PLOC=NCLOC+CLOC+BLOC; CLOC solo líneas exclusivamente de comentarios; mixtas incluidas en NCLOC. AST Acorn para JS/JSX e inline HTML. CSS/SQL escáner léxico. Funciones incluyen callbacks; complejidad=1+decisiones+operadores lógicos, excluye funciones anidadas. Clases AST reales.',totals,rows};
+ return {date:new Date().toISOString(),version:require('../../package.json').version,commit:commit||execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),workingTree:!commit,sourceDirty:commit?false:!!execFileSync('git',['status','--porcelain','--','frontend','backend'],{encoding:'utf8'}).trim(),sourceSha256:hash.digest('hex'),node:process.version,scope:['frontend','backend'],exclusions:[...excluded],criteria:'PLOC=NCLOC+CLOC+BLOC; CLOC solo líneas exclusivamente de comentarios; mixtas incluidas en NCLOC. AST Acorn para JS/JSX e inline HTML. CSS/SQL escáner léxico. Funciones incluyen callbacks; complejidad=1+decisiones+operadores lógicos, excluye funciones y clases anidadas. Clases AST reales.',classCriteria:'WMC: suma de complejidades de métodos propios, excluye constructor. DIT: número de ancestros propios (raíz=0; null si no se resuelve). CBO propio estático dirigido: tipos propios de nombre único referidos por new/extends/instanceof; excluye bibliotecas y no infiere tipos de inyección dinámica. LCOM1=max(pares de métodos de instancia sin campos this compartidos - pares con campos compartidos,0); excluye constructor, métodos estáticos y llamadas a otros métodos; incluye this léxico en callbacks flecha.',totals,rows,classMetrics:classMetrics(rows)};
 }
 function exportReport(report,name){
  fs.mkdirSync('evidencias/metricas',{recursive:true});fs.writeFileSync('evidencias/metricas/'+name+'.json',JSON.stringify(report,null,2));

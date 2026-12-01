@@ -1,5 +1,10 @@
 # PrepICFES: resumen definitivo para documentación y sustentación
 
+**Actualización de arquitectura, 30/nov/2026:** la versión posterior implementa siete clases
+propias y permite medir sus métodos. Ver [metricas-clases.md](metricas-clases.md).
+Este resumen conserva los resultados del cierre del 15/nov, incluida su arquitectura funcional
+y sus cifras de cero clases; esos valores no describen la refactorización posterior.
+
 Publicación autorizada posteriormente por el equipo: consultar [evidencias públicas seleccionadas](../../evidencias/publicacion-academica/INDICE.md). Las rutas `evidencias/cierre-academico-20261115/` de este resumen identifican el paquete íntegro histórico conservado fuera de Git, no archivos prometidos en la selección pública. Las ejecuciones nuevas identifican su commit probado en ese índice.
 
 Fecha: 15/11/2026 (America/Bogota). Versión raíz 1.1.0 con modificaciones académicas y cierre de recursos locales SIN commit. Rama codex/mejoras-calidad-prepicfes, HEAD base a28beb7cce3d03560424c52e613ead91d2f081af. Las evidencias de esta entrega identifican además los SHA-256 de las fuentes; no atribuir cambios no confirmados al commit base. Este documento técnico sirve de insumo para la plantilla de Ingeniería de Software II; **no es el documento académico final** ni lo modifica. Sustituye las cifras de alcance actual de informes de fases anteriores, que conservan valor histórico.

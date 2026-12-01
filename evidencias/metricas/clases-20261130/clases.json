@@ -1,0 +1,371 @@
+{
+  "date": "2026-12-01T01:58:54.646Z",
+  "commit": "995ce815e0bb7dde15c73d302d53712fbff92019",
+  "workingTree": true,
+  "sourceDirty": true,
+  "sourceSha256": "4fe65095a7ecaa2a94640acbc0c3453f56426ff96da433252af438bad427ad62",
+  "scope": [
+    "frontend",
+    "backend"
+  ],
+  "exclusions": [
+    "node_modules",
+    "uploads",
+    "dist",
+    "build",
+    "coverage",
+    ".git"
+  ],
+  "criteria": "WMC: suma de complejidades de métodos propios, excluye constructor. DIT: número de ancestros propios (raíz=0; null si no se resuelve). CBO propio estático dirigido: tipos propios de nombre único referidos por new/extends/instanceof; excluye bibliotecas y no infiere tipos de inyección dinámica. LCOM1=max(pares de métodos de instancia sin campos this compartidos - pares con campos compartidos,0); excluye constructor, métodos estáticos y llamadas a otros métodos; incluye this léxico en callbacks flecha.",
+  "totals": {
+    "files": 70,
+    "PLOC": 18849,
+    "NCLOC": 17360,
+    "CLOC": 317,
+    "BLOC": 1172,
+    "mixed": 16,
+    "functions": 370,
+    "classes": 7,
+    "commentDensity": 1.79
+  },
+  "classes": [
+    {
+      "file": "backend/controllers/auth.controller.js",
+      "name": "AuthController",
+      "line": 8,
+      "superName": null,
+      "hasSuperclass": false,
+      "references": [],
+      "methods": [
+        {
+          "name": "registrar",
+          "static": false,
+          "complexity": 7,
+          "fields": [
+            "pool"
+          ]
+        },
+        {
+          "name": "login",
+          "static": false,
+          "complexity": 9,
+          "fields": [
+            "pool"
+          ]
+        },
+        {
+          "name": "logout",
+          "static": false,
+          "complexity": 1,
+          "fields": [
+            "pool"
+          ]
+        }
+      ],
+      "methodCount": 3,
+      "WMC": 17,
+      "LCOM1": 0,
+      "sharedPairs": 3,
+      "separatePairs": 0,
+      "DIT": 0,
+      "CBO": 0,
+      "dependencies": []
+    },
+    {
+      "file": "backend/controllers/clases.controller.js",
+      "name": "ClasesController",
+      "line": 5,
+      "superName": null,
+      "hasSuperclass": false,
+      "references": [],
+      "methods": [
+        {
+          "name": "ownClass",
+          "static": false,
+          "complexity": 5,
+          "fields": [
+            "pool"
+          ]
+        },
+        {
+          "name": "obtenerClases",
+          "static": false,
+          "complexity": 1,
+          "fields": [
+            "pool"
+          ]
+        },
+        {
+          "name": "crearClase",
+          "static": false,
+          "complexity": 2,
+          "fields": [
+            "pool"
+          ]
+        },
+        {
+          "name": "eliminarClase",
+          "static": false,
+          "complexity": 2,
+          "fields": [
+            "pool"
+          ]
+        },
+        {
+          "name": "actualizarAnuncio",
+          "static": false,
+          "complexity": 3,
+          "fields": [
+            "pool"
+          ]
+        },
+        {
+          "name": "obtenerEstudiantesDeClase",
+          "static": false,
+          "complexity": 2,
+          "fields": [
+            "pool"
+          ]
+        },
+        {
+          "name": "buscarEstudiante",
+          "static": false,
+          "complexity": 3,
+          "fields": [
+            "pool"
+          ]
+        },
+        {
+          "name": "inscription",
+          "static": false,
+          "complexity": 4,
+          "fields": [
+            "pool"
+          ]
+        },
+        {
+          "name": "obtenerClasesDeEstudiante",
+          "static": false,
+          "complexity": 1,
+          "fields": [
+            "pool"
+          ]
+        },
+        {
+          "name": "agregarEstudianteAClase",
+          "static": false,
+          "complexity": 1,
+          "fields": []
+        },
+        {
+          "name": "removerEstudianteDeClase",
+          "static": false,
+          "complexity": 1,
+          "fields": []
+        }
+      ],
+      "methodCount": 11,
+      "WMC": 25,
+      "LCOM1": 0,
+      "sharedPairs": 36,
+      "separatePairs": 19,
+      "DIT": 0,
+      "CBO": 0,
+      "dependencies": []
+    },
+    {
+      "file": "backend/controllers/perfil.controller.js",
+      "name": "PerfilController",
+      "line": 7,
+      "superName": null,
+      "hasSuperclass": false,
+      "references": [],
+      "methods": [
+        {
+          "name": "obtenerPerfil",
+          "static": false,
+          "complexity": 3,
+          "fields": [
+            "pool"
+          ]
+        },
+        {
+          "name": "actualizarPerfil",
+          "static": false,
+          "complexity": 14,
+          "fields": [
+            "pool"
+          ]
+        },
+        {
+          "name": "obtenerFoto",
+          "static": false,
+          "complexity": 2,
+          "fields": [
+            "pool"
+          ]
+        }
+      ],
+      "methodCount": 3,
+      "WMC": 19,
+      "LCOM1": 0,
+      "sharedPairs": 3,
+      "separatePairs": 0,
+      "DIT": 0,
+      "CBO": 0,
+      "dependencies": []
+    },
+    {
+      "file": "backend/controllers/progreso.controller.js",
+      "name": "ProgresoController",
+      "line": 5,
+      "superName": null,
+      "hasSuperclass": false,
+      "references": [
+        "ProgresoRepository"
+      ],
+      "methods": [
+        {
+          "name": "obtenerProgreso",
+          "static": false,
+          "complexity": 1,
+          "fields": [
+            "progreso"
+          ]
+        },
+        {
+          "name": "guardarProgreso",
+          "static": false,
+          "complexity": 1,
+          "fields": []
+        },
+        {
+          "name": "obtenerRanking",
+          "static": false,
+          "complexity": 1,
+          "fields": [
+            "pool"
+          ]
+        }
+      ],
+      "methodCount": 3,
+      "WMC": 3,
+      "LCOM1": 3,
+      "sharedPairs": 0,
+      "separatePairs": 3,
+      "DIT": 0,
+      "CBO": 1,
+      "dependencies": [
+        "ProgresoRepository"
+      ]
+    },
+    {
+      "file": "backend/controllers/progresoAreas.controller.js",
+      "name": "ProgresoAreasController",
+      "line": 7,
+      "superName": null,
+      "hasSuperclass": false,
+      "references": [
+        "ProgresoRepository"
+      ],
+      "methods": [
+        {
+          "name": "guardarProgresoArea",
+          "static": false,
+          "complexity": 11,
+          "fields": [
+            "pool"
+          ]
+        },
+        {
+          "name": "obtenerProgresoAreas",
+          "static": false,
+          "complexity": 1,
+          "fields": [
+            "progreso"
+          ]
+        },
+        {
+          "name": "obtenerProgresoGeneral",
+          "static": false,
+          "complexity": 1,
+          "fields": [
+            "progreso"
+          ]
+        }
+      ],
+      "methodCount": 3,
+      "WMC": 13,
+      "LCOM1": 1,
+      "sharedPairs": 1,
+      "separatePairs": 2,
+      "DIT": 0,
+      "CBO": 1,
+      "dependencies": [
+        "ProgresoRepository"
+      ]
+    },
+    {
+      "file": "backend/controllers/simulacros.controller.js",
+      "name": "SimulacrosController",
+      "line": 5,
+      "superName": null,
+      "hasSuperclass": false,
+      "references": [
+        "Set"
+      ],
+      "methods": [
+        {
+          "name": "guardarResultado",
+          "static": false,
+          "complexity": 24,
+          "fields": [
+            "pool"
+          ]
+        },
+        {
+          "name": "obtenerResultados",
+          "static": false,
+          "complexity": 1,
+          "fields": [
+            "pool"
+          ]
+        }
+      ],
+      "methodCount": 2,
+      "WMC": 25,
+      "LCOM1": 0,
+      "sharedPairs": 1,
+      "separatePairs": 0,
+      "DIT": 0,
+      "CBO": 0,
+      "dependencies": []
+    },
+    {
+      "file": "backend/repositories/progreso.repository.js",
+      "name": "ProgresoRepository",
+      "line": 3,
+      "superName": null,
+      "hasSuperclass": false,
+      "references": [],
+      "methods": [
+        {
+          "name": "readAreas",
+          "static": false,
+          "complexity": 3,
+          "fields": [
+            "pool"
+          ]
+        }
+      ],
+      "methodCount": 1,
+      "WMC": 3,
+      "LCOM1": 0,
+      "sharedPairs": 0,
+      "separatePairs": 0,
+      "DIT": 0,
+      "CBO": 0,
+      "dependencies": []
+    }
+  ]
+}

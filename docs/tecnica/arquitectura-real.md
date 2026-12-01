@@ -4,8 +4,13 @@ Alcance vigente: [alcance-actual.md](alcance-actual.md). El asistente OpenRouter
 Resultados y arquitectura del cierre académico: [cierre-academico.md](cierre-academico.md).
 
 Se mantiene HTML/CSS/JavaScript sin framework. Express sirve archivos y API del mismo origen.
-Se eligieron módulos funcionales: esta aplicación no necesita clases artificiales para producir métricas OO.
-No hay clases declaradas propias. Las entidades SQL/conceptuales no equivalen a clases JavaScript.
+Desde la refactorización del 30/nov/2026, el backend implementa seis clases de controladores
+y `ProgresoRepository`. Cada controlador recibe el pool en su constructor; las rutas enlazan
+sus métodos a la instancia. `createApp` construye instancias independientes por aplicación.
+El frontend y las utilidades conservan sus módulos funcionales.
+Las entidades SQL/conceptuales no equivalen a clases JavaScript: las nueve entidades del
+PDF (pp. 35–36) describen el dominio; estas siete clases implementan componentes del backend.
+Inventario, métricas y relación con el documento: [metricas-clases.md](metricas-clases.md).
 
 ```mermaid
 flowchart LR
@@ -15,7 +20,9 @@ flowchart LR
   S --> B[Banco académico y SimulacroCore]
   P --> E[Express createApp]
   E --> M[JWT + sesión SQL + rol + propietario]
-  M --> C[Controladores funcionales]
+  M --> C[Seis instancias de controladores]
+  C --> R[ProgresoRepository]
+  R --> DB
   C --> T[Validación, contraseñas, progreso y transacciones]
   T --> DB[(PostgreSQL)]
   B --> C
@@ -28,6 +35,10 @@ concurrencia, privilegios, migraciones, reinicio y TLS con CA local. No se verif
 pool externo, RLS ni configuración propia de Supabase real.
 
 ## Contratos relevantes
+
+Los métodos conservan los contratos HTTP existentes. El repositorio comparte la lectura
+de progreso por ID entre `ProgresoController` y `ProgresoAreasController`, evitando que
+un controlador dependa del archivo de otro. No hay herencia propia; DIT es 0.
 
 - Cookie `token_acceso`: HttpOnly, SameSite=Lax, Secure en producción, duración 24 horas.
 - JWT HS256 con issuer/audience y jti. La tabla `sesiones` permite revocación inmediata.

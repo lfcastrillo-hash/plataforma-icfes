@@ -1,5 +1,9 @@
 # Informe técnico de auditoría, corrección y organización
 
+**Informe histórico del 14/nov.** La arquitectura y las métricas actuales cambiaron con la
+[refactorización a clases del 30/nov/2026](metricas-clases.md); las cifras siguientes conservan
+la medición de su versión original.
+
 14 de noviembre de 2026, America/Bogota. Rama codex/mejoras-calidad-prepicfes.
 Versión 1.1.0; fuentes verificadas en 29c870727dc3becc067ce0f41e25f173df4b6187; huella 1ab75aa1472afa368e487f0e94bf6f80168a0e72840498301c8af13cede76a26.
 No se publicó ningún commit ni se modificó producción. Este informe no es el documento académico final.

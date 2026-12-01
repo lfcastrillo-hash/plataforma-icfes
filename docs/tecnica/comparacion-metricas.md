@@ -1,5 +1,9 @@
 # Comparación de métricas
 
+**Antecedente histórico.** Las cifras siguientes corresponden a la versión funcional previa.
+Desde el 30/nov/2026 hay siete clases propias implementadas; ver
+[medición de la refactorización](metricas-clases.md). No mezclar los totales entre versiones.
+
 Medición final: 2026-11-14T22:06:51.302Z. Versión 1.1.0; commit de fuentes 29c870727dc3becc067ce0f41e25f173df4b6187.
 Ámbito frontend/backend; huella SHA-256 1ab75aa1472afa368e487f0e94bf6f80168a0e72840498301c8af13cede76a26.
 El alcance de métricas excluye dependencias, uploads, build, dist y coverage. Se incluyen migraciones SQL.

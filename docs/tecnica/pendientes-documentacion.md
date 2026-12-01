@@ -7,7 +7,7 @@ técnico para elaborarlo después de validar pendientes con el equipo y la docen
 |---|---|---|
 | Requisitos y casos de uso | Inventario RF01–RF24, actores estudiante/profesor y cinco hilos CU | Revisar numeración y texto contra la plantilla/documento previo no adjunto |
 | Arquitectura y componentes | createApp, middlewares, controladores y módulos JS identificados | Cotejar despliegue definitivo y sus límites |
-| Clases/UML | Cero clases propias declaradas; módulos funcionales y entidades conceptuales identificadas | No aplicar WMC/DIT/CBO/LCOM como si fueran métricas de clases implementadas |
+| Clases/UML | Siete clases propias; inventario, diagrama y métricas en [metricas-clases.md](metricas-clases.md) | Actualizar pp. 8, 35–36, 166–168 y conclusiones del PDF; conservar la distinción entre dominio conceptual y clases implementadas |
 | Secuencias | Cinco diagramas fieles a rutas y funciones actuales | Revisión académica de notación y correspondencia de IDs |
 | Entidad-relación | Migraciones nuevas y compatibilidad; diagrama SQL | Exportar y cotejar esquema Supabase real |
 | Pruebas unitarias | Equivalencias, límites, grafos, complejidades AST, tests y cobertura | Incorporar reportes reales finales sin reutilizar la ejecución histórica |

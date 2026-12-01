@@ -98,6 +98,9 @@ Los límites de cobertura y las verificaciones externas pendientes se explican e
 
 - frontend/: páginas originales, CSS conservado y JavaScript de interfaz.
 - backend/: servidor, configuración, rutas, middlewares, controladores, utilidades y migraciones.
+- Clases implementadas: seis controladores con dependencias inyectadas y un repositorio de progreso.
+  Ver [métricas de clases y relación con el PDF](docs/tecnica/metricas-clases.md).
+  `npm run metrics:classes` genera JSON, CSV y tabla Markdown en un destino nuevo por ejecución.
 - tests/: unidad, integración, fixtures y preparación de pruebas de sistema.
 - scripts/: QA, métricas y herramientas SQL restringidas a bases cuyo nombre termina en _test.
 - docs/tecnica/: auditoría, arquitectura real, trazabilidad y pendientes para documentación.
